@@ -1,0 +1,25 @@
+plugins {
+    id "application"
+}
+
+group = "com.rpgterminal"
+version = "1.0.0"
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+application {
+    mainClass = "com.rpgterminal.Main"
+}
+
+tasks.named("run") {
+    standardInput = System.in
+}
+
+jar {
+    manifest {
+        attributes("Main-Class": application.mainClass)
+    }
+}
